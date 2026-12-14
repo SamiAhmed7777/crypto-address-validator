@@ -621,6 +621,11 @@ const CURRENCIES = [{
   name: 'Hedera Hashgraph',
   symbol: 'hbar',
   validator: HBARValidator
+}, {
+  name: 'MazaCoin',
+  symbol: 'maza',
+  addressTypes: { prod: ['32', '09'], testnet: ['58', 'bc'] },
+  validator: BTCValidator
 }]
 
 module.exports = {

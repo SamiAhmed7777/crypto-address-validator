@@ -858,3 +858,26 @@ describe('WAValidator.validate()', function () {
     })
   })
 })
+
+describe('WAValidator.validate() - MazaCoin', function () {
+  it('should return true for valid MazaCoin mainnet addresses', function () {
+    // on-chain P2PKH (version 50)
+    valid('MWRVvgWrLRqyEEQSm7J8NuYor1X9J4J9Fa', 'maza')
+    valid('MKKPSpVBGhtxXxHWFNrwXrKokUvtaDHFuu', 'maza')
+    valid('MWRVvgWrLRqyEEQSm7J8NuYor1X9J4J9Fa', 'MAZA')
+    valid('MWRVvgWrLRqyEEQSm7J8NuYor1X9J4J9Fa', 'MazaCoin')
+    valid('MWRVvgWrLRqyEEQSm7J8NuYor1X9J4J9Fa', 'maza', 'prod')
+    // P2SH (version 9)
+    valid('4xscpVDbThrWVk4GD177JqniTvZ8RPa6qo', 'maza')
+    valid('4d3RrygbPdAtMuFnDmzsN8T5fYKVUjFu7m', 'maza', 'prod')
+  })
+  it('should return true for valid MazaCoin testnet addresses', function () {
+    valid('cQk5eZEMUsn6y9Gd9vK3g2xEPPg1e5m7n6', 'maza', 'testnet')
+    valid('2JeYQ7R3AUv7ikVDHbscvAaAuKqSLgmg8Ns', 'maza', 'testnet')
+  })
+  it('should return false for addresses of other coins', function () {
+    invalid('1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2', 'maza')
+    invalid('mzBc4XEFSdzCDcTxAgf6EZXgsZWpztRhef', 'maza')
+    invalid('MWRVvgWrLRqyEEQSm7J8NuYor1X9J4J9Fa', 'btc')
+  })
+})
